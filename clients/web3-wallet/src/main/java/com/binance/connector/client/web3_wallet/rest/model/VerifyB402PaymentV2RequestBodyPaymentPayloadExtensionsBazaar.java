@@ -34,9 +34,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** VerifyB402PaymentV2RequestBodyPaymentPayloadExtensionsBazaar */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VerifyB402PaymentV2RequestBodyPaymentPayloadExtensionsBazaar {
     public static final String SERIALIZED_NAME_INFO = "info";
 

@@ -35,9 +35,7 @@ import org.hibernate.validator.constraints.*;
  * Transaction summary (no &#x60;data&#x60; field — replaced by &#x60;instructionLists&#x60;).
  * Contains the fields the caller needs to display or audit before signing.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BuildSolanaSwapInstructionsResponseDataTx {
     public static final String SERIALIZED_NAME_FROM = "from";
 

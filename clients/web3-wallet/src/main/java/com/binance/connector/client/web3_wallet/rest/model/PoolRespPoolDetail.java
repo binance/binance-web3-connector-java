@@ -37,9 +37,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * Pool-level metadata. Fields are null when not applicable to the pool type (e.g.
  * &#x60;tickSpacing&#x60;/&#x60;hooks&#x60; only for concentrated-liquidity pools).
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class PoolRespPoolDetail {
     public static final String SERIALIZED_NAME_EXPIRY = "expiry";
 

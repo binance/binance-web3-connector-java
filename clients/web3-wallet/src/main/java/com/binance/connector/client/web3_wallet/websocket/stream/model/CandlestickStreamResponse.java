@@ -37,9 +37,7 @@ import org.hibernate.validator.constraints.*;
  * [3]&#x3D;close, [4]&#x3D;volume (USD), [5]&#x3D;start time in ms. Close [3] keeps changing while
  * the candle is still open.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class CandlestickStreamResponse extends ArrayList<String> {
     public CandlestickStreamResponse() {}
 

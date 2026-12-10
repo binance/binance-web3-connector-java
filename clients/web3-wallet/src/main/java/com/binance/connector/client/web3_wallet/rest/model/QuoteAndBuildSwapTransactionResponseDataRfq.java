@@ -36,9 +36,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** Always &#x60;null&#x60; for this endpoint (only &#x60;SWAP&#x60; mode is returned). */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class QuoteAndBuildSwapTransactionResponseDataRfq {
     public static final String SERIALIZED_NAME_VENDOR = "vendor";
 

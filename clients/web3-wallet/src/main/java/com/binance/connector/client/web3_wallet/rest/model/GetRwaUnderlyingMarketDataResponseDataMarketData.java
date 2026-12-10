@@ -34,9 +34,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Underlying asset market data. Fields vary by asset type. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetRwaUnderlyingMarketDataResponseDataMarketData {
     public static final String SERIALIZED_NAME_REFERENCE_PRICE = "referencePrice";
 

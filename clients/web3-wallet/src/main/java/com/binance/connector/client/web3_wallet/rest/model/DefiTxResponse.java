@@ -44,9 +44,7 @@ import org.hibernate.validator.constraints.*;
  * &#x60;simulate&#x3D;true&#x60;. &#x60;redeemDelayDays&#x60; is populated only by
  * &#x60;/transaction/redeem&#x60;.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DefiTxResponse {
     public static final String SERIALIZED_NAME_DATA_LIST = "dataList";
 

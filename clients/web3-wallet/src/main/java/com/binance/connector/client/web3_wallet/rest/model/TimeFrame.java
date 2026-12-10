@@ -28,7 +28,9 @@ public enum TimeFrame {
 
     TIME_FRAME_2("2"),
 
-    TIME_FRAME_3("3");
+    TIME_FRAME_3("3"),
+
+    TIME_FRAME_4("4");
 
     private String value;
 

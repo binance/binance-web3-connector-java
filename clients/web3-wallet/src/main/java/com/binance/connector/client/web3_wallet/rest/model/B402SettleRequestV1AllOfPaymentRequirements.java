@@ -37,9 +37,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** B402SettleRequestV1AllOfPaymentRequirements */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class B402SettleRequestV1AllOfPaymentRequirements {
     /** Gets or Sets scheme */
     @JsonAdapter(SchemeEnum.Adapter.class)

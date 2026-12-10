@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** EVM transaction payload. Required when &#x60;binanceChainId&#x60; belongs to an EVM chain. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class SimulateTransactionsRequestEvmTx {
     public static final String SERIALIZED_NAME_FROM = "from";
 

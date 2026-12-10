@@ -44,9 +44,7 @@ import org.hibernate.validator.constraints.*;
  * &#x60;feeAndContract&#x60;, &#x60;healthFactor&#x60;, and &#x60;warnings&#x60; each have a fixed
  * structure (see below); the number of entries and some inner values vary by protocol.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DefiTxResponsePreview {
     public static final String SERIALIZED_NAME_SUCCESS = "success";
 

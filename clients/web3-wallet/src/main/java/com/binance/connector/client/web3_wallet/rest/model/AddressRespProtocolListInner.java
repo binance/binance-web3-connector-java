@@ -41,9 +41,7 @@ import org.hibernate.validator.constraints.*;
  * Protocol-level position summary for one address on one chain. &#x60;binanceChainId&#x60; +
  * &#x60;defiProtocolId&#x60; uniquely identify a protocol on a chain.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AddressRespProtocolListInner {
     public static final String SERIALIZED_NAME_BINANCE_CHAIN_ID = "binanceChainId";
 

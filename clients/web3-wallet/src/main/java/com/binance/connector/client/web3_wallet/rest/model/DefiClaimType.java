@@ -23,24 +23,37 @@ import org.hibernate.validator.constraints.*;
 
 /**
  * Claim routing type. Determines which companion fields are required: -
- * &#x60;REWARD_PROTOCOL&#x60;: protocol-level rewards (e.g. Aave incentive, Radiant) — requires
- * &#x60;defiProtocolId&#x60; + &#x60;binanceChainId&#x60; - &#x60;REWARD_INVESTMENT&#x60;:
- * per-investment rewards — requires &#x60;investmentId&#x60; - &#x60;LP_FEE&#x60;: Uniswap V3/V4 LP
- * fees — requires &#x60;investmentId&#x60; + &#x60;nftId&#x60; - &#x60;REDEMPTION&#x60;: redeem
- * principal. Requires &#x60;investmentId&#x60; + &#x60;redemptionId&#x60; for EVM protocols (Lista,
- * Aster, Solv) and for Solana protocols whose redeem mints a withdrawal ticket (&#x60;renzo&#x60;,
- * &#x60;marinadefinance&#x60; liquid, &#x60;jito&#x60;, &#x60;solayer&#x60;,
- * &#x60;fragmetric&#x60;, &#x60;jupiter&#x60; Stake JUP) — the &#x60;redemptionId&#x60; comes from
+ * &#x60;REWARD_PROTOCOL&#x60;: protocol-level rewards — requires &#x60;defiProtocolId&#x60; +
+ * &#x60;binanceChainId&#x60;. Some protocol-level claims require the claim address to sign a
+ * message first: call &#x60;POST /api/v1/defi/transaction/claim/sign-requests&#x60;, then pass the
+ * returned &#x60;signatures&#x60; to &#x60;/claim&#x60;. Currently this applies to Lista DAO
+ * emission rewards (&#x60;defiProtocolId&#x3D;helio&#x60;, &#x60;binanceChainId&#x3D;56&#x60;). -
+ * &#x60;REWARD_INVESTMENT&#x60;: per-investment rewards — requires &#x60;investmentId&#x60;; for
+ * PancakeSwap V3 farming (&#x60;pancakeswap3&#x60;) also requires &#x60;nftId&#x60; (the staked LP
+ * NFT token ID). - &#x60;LP_FEE&#x60;: concentrated-liquidity LP fees — requires
+ * &#x60;investmentId&#x60; + &#x60;nftId&#x60;. - &#x60;REDEMPTION&#x60;: redeem principal —
+ * requires &#x60;investmentId&#x60;. Also requires &#x60;redemptionId&#x60; for EVM protocols
+ * (Lista, Aster, Solv) and for Solana protocols whose redeem mints a withdrawal ticket
+ * (&#x60;renzo&#x60;, &#x60;marinadefinance&#x60; liquid, &#x60;jito&#x60;, &#x60;solayer&#x60;,
+ * &#x60;fragmetric&#x60;, &#x60;jupiter&#x60; Stake JUP); the &#x60;redemptionId&#x60; comes from
  * the position list and is populated once the cooldown ends (&#x60;unlockTimeReached &#x3D;
- * true&#x60;). For Solana native staking (&#x60;sol_staking&#x60;) and Jupiter jupSOL (whose claim
- * handle surfaces under &#x60;sol_staking&#x60;), substitute &#x60;stakeAccounts&#x60; for
- * &#x60;redemptionId&#x60; (no redemption record). **Protocol constraints** — not every
- * &#x60;claimType&#x60; is valid for every protocol; an invalid combination is rejected
- * (&#x60;40453&#x60; or &#x60;40454&#x60;): - &#x60;REWARD_PROTOCOL&#x60; is **not** supported for
- * LP (liquidity-pool) protocols in this release. - &#x60;REWARD_INVESTMENT&#x60; is not supported
- * for PancakeSwap V3 farming positions; use &#x60;LP_FEE&#x60; to claim farming incentives there. -
- * &#x60;LP_FEE&#x60; applies only to concentrated-liquidity (V3/V4) LP positions, including Solana
- * CLMM (&#x60;raydium3&#x60;, &#x60;orca3&#x60;). - &#x60;REDEMPTION&#x60; applies only to
+ * true&#x60;). Exceptions: - Protocols whose claim needs no per-position handle (Nest Credit,
+ * Marinade native, and Jupiter Stake JUP whole escrow) accept an omitted &#x60;redemptionId&#x60;,
+ * which claims the whole position. - For Solana stake-account claims — native staking
+ * (&#x60;sol_staking&#x60;), Jupiter jupSOL (whose claim handle surfaces under
+ * &#x60;sol_staking&#x60;), and SPL stake pool protocols (&#x60;jito&#x60;, &#x60;solayer&#x60;,
+ * ...) — you may pass &#x60;stakeAccounts&#x60; instead of &#x60;redemptionId&#x60;. Pass exactly
+ * one of the two: for &#x60;sol_staking&#x60; they name the same account and
+ * &#x60;stakeAccounts&#x60; wins if both are sent (no error); for &#x60;jito&#x60; /
+ * &#x60;solayer&#x60;, sending both is a parameter error. At most one &#x60;stakeAccounts&#x60;
+ * element. **Protocol constraints** — not every &#x60;claimType&#x60; is valid for every protocol;
+ * an invalid combination is rejected (&#x60;40453&#x60; or &#x60;40454&#x60;): -
+ * &#x60;REWARD_PROTOCOL&#x60; is supported for PancakeSwap V4 Infinity farming
+ * (&#x60;pancakeswap4&#x60;) but **not** for other LP (liquidity-pool) protocols in this release. -
+ * &#x60;REWARD_INVESTMENT&#x60; is supported for PancakeSwap V3 farming (&#x60;pancakeswap3&#x60;)
+ * and requires &#x60;nftId&#x60;; other LP families have no per-investment reward and are rejected.
+ * - &#x60;LP_FEE&#x60; applies only to concentrated-liquidity (V3/V4) LP positions, including
+ * Solana CLMM (&#x60;raydium3&#x60;, &#x60;orca3&#x60;). - &#x60;REDEMPTION&#x60; applies only to
  * protocols with a redemption / lock-up flow: EVM Lista / Aster / Solv, and on Solana
  * &#x60;sol_staking&#x60;, &#x60;renzo&#x60;, &#x60;marinadefinance&#x60;, &#x60;jito&#x60;,
  * &#x60;solayer&#x60;, &#x60;fragmetric&#x60;, and &#x60;jupiter&#x60; stake surfaces. - Some

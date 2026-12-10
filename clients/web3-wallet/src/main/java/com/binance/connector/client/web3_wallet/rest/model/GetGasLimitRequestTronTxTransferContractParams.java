@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** Required when &#x60;txType&#x3D;TRANSFER_CONTRACT&#x60;. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetGasLimitRequestTronTxTransferContractParams {
     public static final String SERIALIZED_NAME_TO_ADDRESS = "toAddress";
 

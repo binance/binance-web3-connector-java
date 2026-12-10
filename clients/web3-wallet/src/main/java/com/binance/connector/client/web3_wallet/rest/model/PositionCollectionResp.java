@@ -40,9 +40,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** A collection of positions grouped under the same underlying asset. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class PositionCollectionResp {
     public static final String SERIALIZED_NAME_POSITION_COLLECTION_ID = "positionCollectionId";
 

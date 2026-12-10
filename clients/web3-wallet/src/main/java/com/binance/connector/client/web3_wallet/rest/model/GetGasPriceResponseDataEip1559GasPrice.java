@@ -35,9 +35,7 @@ import org.hibernate.validator.constraints.*;
  * EIP-1559 fee structure (wei, integer strings). Null on chains that don&#39;t support EIP-1559 or
  * non-EVM chains.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetGasPriceResponseDataEip1559GasPrice {
     public static final String SERIALIZED_NAME_BASE_FEE = "baseFee";
 

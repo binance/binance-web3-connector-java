@@ -24,7 +24,11 @@ import org.hibernate.validator.constraints.*;
 /** Gets or Sets vendor */
 @JsonAdapter(Vendor.Adapter.class)
 public enum Vendor {
-    LiquidMesh("LiquidMesh");
+    LiquidMesh("LiquidMesh"),
+
+    Pancake("Pancake"),
+
+    Jupiter("Jupiter");
 
     private String value;
 

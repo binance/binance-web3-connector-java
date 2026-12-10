@@ -137,7 +137,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **binanceChainId** | **String**| Unique chain identifier (e.g. \&quot;1\&quot;&#x3D;Ethereum, \&quot;56\&quot;&#x3D;BSC, \&quot;CT_501\&quot;&#x3D;Solana). | |
 | **walletAddress** | **String**| Wallet address to query. EVM chains accept lowercase 42-character hex addresses; Solana accepts base58 addresses (case-sensitive). | |
-| **timeFrame** | [**TimeFrame**](.md)| Statistics time range. 1&#x3D;1D, 2&#x3D;7D, 3&#x3D;1M, 4&#x3D;3M. Note: these values differ from the leaderboard/list endpoint (where 1&#x3D;7D, 2&#x3D;1M, 3&#x3D;3M); do not reuse enum knowledge across endpoints. | [enum: 1, 2, 3] |
+| **timeFrame** | [**TimeFrame**](.md)| Statistics time range. 1&#x3D;1D, 2&#x3D;7D, 3&#x3D;1M, 4&#x3D;3M. Note: these values differ from the leaderboard/list endpoint (where 1&#x3D;7D, 2&#x3D;1M, 3&#x3D;3M); do not reuse enum knowledge across endpoints. | [enum: 1, 2, 3, 4] |
 | **recvWindow** | **Long**| Allowed time deviation in milliseconds (default: 5000, max: 60000). | [optional] |
 | **nonce** | **String**| Unique request identifier for anti-replay; falls back to X-OC-SIGN if omitted. | [optional] |
 
@@ -397,7 +397,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **binanceChainId** | **String**| Unique chain identifier (e.g. \&quot;1\&quot;&#x3D;Ethereum, \&quot;56\&quot;&#x3D;BSC, \&quot;CT_501\&quot;&#x3D;Solana). Single chain only. | |
-| **timeFrame** | [**TimeFrame**](.md)| Statistics time range. 1&#x3D;7D, 2&#x3D;1M, 3&#x3D;3M. Note: these values differ from the portfolio/overview endpoint (where 1&#x3D;1D, 2&#x3D;7D, 3&#x3D;1M, 4&#x3D;3M); do not reuse enum knowledge across endpoints. | [enum: 1, 2, 3] |
+| **timeFrame** | [**TimeFrame**](.md)| Statistics time range. 1&#x3D;7D, 2&#x3D;1M, 3&#x3D;3M. Note: these values differ from the portfolio/overview endpoint (where 1&#x3D;1D, 2&#x3D;7D, 3&#x3D;1M, 4&#x3D;3M); do not reuse enum knowledge across endpoints. | [enum: 1, 2, 3, 4] |
 | **sortBy** | [**SortBy**](.md)| Sort field. 1&#x3D;Realized PnL (USD), 2&#x3D;Win Rate, 3&#x3D;Transaction count, 4&#x3D;Volume (USD), 5&#x3D;Realized PnL %. | [enum: 1, 2, 3, 4, 5] |
 | **recvWindow** | **Long**| Allowed time deviation in milliseconds (default: 5000, max: 60000). | [optional] |
 | **nonce** | **String**| Unique request identifier for anti-replay; falls back to X-OC-SIGN if omitted. | [optional] |

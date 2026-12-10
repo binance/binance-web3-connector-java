@@ -34,9 +34,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** B402SettleEnvelopeV2Body */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class B402SettleEnvelopeV2Body {
     /** Gets or Sets x402Version */
     @JsonAdapter(X402VersionEnum.Adapter.class)

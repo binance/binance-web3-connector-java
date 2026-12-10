@@ -42,9 +42,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * Routing result (same shape and semantics as &#x60;/swap&#x60;&#39;s &#x60;routerResult&#x60;).
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BuildSolanaSwapInstructionsResponseDataRouterResult {
     public static final String SERIALIZED_NAME_BINANCE_CHAIN_ID = "binanceChainId";
 

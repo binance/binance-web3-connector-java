@@ -40,9 +40,7 @@ import org.hibernate.validator.constraints.*;
 /**
  * Address-level aggregation. Groups the protocol-level position summaries of one wallet address.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class AddressResp {
     public static final String SERIALIZED_NAME_ADDRESS = "address";
 

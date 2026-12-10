@@ -35,9 +35,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Gas price details. Populated fields depend on chain family. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetGasPriceResponseData {
     public static final String SERIALIZED_NAME_EVM_LEGACY_GAS_PRICE = "evmLegacyGasPrice";
 

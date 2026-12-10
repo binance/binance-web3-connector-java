@@ -35,9 +35,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** TX data event payload. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class MarketStatsStreamResponse extends BaseDTO {
     public static final String SERIALIZED_NAME_P_LOWER_CASE = "p";
 

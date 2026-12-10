@@ -40,9 +40,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** B402SupportedResponseV1Data */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class B402SupportedResponseV1Data {
     public static final String SERIALIZED_NAME_KINDS = "kinds";
 

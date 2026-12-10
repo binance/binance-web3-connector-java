@@ -40,6 +40,8 @@ import com.binance.connector.client.web3_wallet.rest.model.GetB402SupportedConfi
 import com.binance.connector.client.web3_wallet.rest.model.GetB402SupportedConfigurationsV2Response;
 import com.binance.connector.client.web3_wallet.rest.model.GetBroadcastOrdersResponse;
 import com.binance.connector.client.web3_wallet.rest.model.GetCandlesResponse;
+import com.binance.connector.client.web3_wallet.rest.model.GetClaimSignRequestsRequest;
+import com.binance.connector.client.web3_wallet.rest.model.GetClaimSignRequestsResponse;
 import com.binance.connector.client.web3_wallet.rest.model.GetDeFiPositionsRequest;
 import com.binance.connector.client.web3_wallet.rest.model.GetDeFiPositionsResponse;
 import com.binance.connector.client.web3_wallet.rest.model.GetDexTradeHistoryResponse;
@@ -871,7 +873,7 @@ public class Web3WalletRestApi {
      *     DeFi Protocols Documentation</a>
      */
     public ApiResponse<ListDeFiProtocolsResponse> listDeFiProtocols(
-            Long recvWindow, String nonce, com.binance.connector.client.web3_wallet.rest.api.DefiDataApi.ListDeFiProtocolsRequest listDeFiProtocolsRequest)
+            Long recvWindow, String nonce, DefiDataApi.ListDeFiProtocolsRequest listDeFiProtocolsRequest)
             throws ApiException {
         return defiDataApi.listDeFiProtocols(recvWindow, nonce, listDeFiProtocolsRequest);
     }
@@ -879,17 +881,28 @@ public class Web3WalletRestApi {
     /**
      * Build DeFi Claim Transaction Build the unsigned claim calldata for one of four claim types —
      * see &#x60;DefiClaimType&#x60; for which companion fields each type requires **and which
-     * protocol constraints apply** (e.g. &#x60;REWARD_PROTOCOL&#x60; is not supported for LP
-     * protocols; PancakeSwap V3 farming uses &#x60;LP_FEE&#x60;, not
-     * &#x60;REWARD_INVESTMENT&#x60;). Returns an ordered &#x60;dataList&#x60; (typically
-     * &#x60;[CLAIM]&#x60;). **&#x60;binanceChainId&#x60; resolution rules**: - Normally resolved
-     * from &#x60;investmentId&#x60;; the call always executes on that chain. - For claim types
-     * other than &#x60;REWARD_PROTOCOL&#x60;, any client-supplied &#x60;binanceChainId&#x60; is
-     * **silently ignored** — passing a different chainId will not redirect the claim. -
-     * **Exception**: &#x60;REWARD_PROTOCOL&#x60; with no &#x60;investmentId&#x60; — the client MUST
-     * pass &#x60;binanceChainId&#x60; (it is the only chain signal). &#x60;tokenAddressList&#x60;
-     * optionally narrows the claim scope. Set &#x60;simulate&#x3D;true&#x60; to also receive
-     * &#x60;preview&#x60;.
+     * protocol constraints apply** (e.g. &#x60;REWARD_PROTOCOL&#x60; supports PancakeSwap V4
+     * Infinity farming but not other LP protocols; PancakeSwap V3 farming uses
+     * &#x60;REWARD_INVESTMENT&#x60; with &#x60;nftId&#x60;). Returns an ordered
+     * &#x60;dataList&#x60; (typically &#x60;[CLAIM]&#x60;). **&#x60;binanceChainId&#x60; resolution
+     * rules**: - Normally resolved from &#x60;investmentId&#x60;; the call always executes on that
+     * chain. - For claim types other than &#x60;REWARD_PROTOCOL&#x60;, any client-supplied
+     * &#x60;binanceChainId&#x60; is **silently ignored** — passing a different chainId will not
+     * redirect the claim. - **Exception**: &#x60;REWARD_PROTOCOL&#x60; with no
+     * &#x60;investmentId&#x60; — the client MUST pass &#x60;binanceChainId&#x60; (it is the only
+     * chain signal). &#x60;tokenAddressList&#x60; is reserved for future use and is ignored when
+     * building the claim. Omit it. If you do send it, send the same value to
+     * &#x60;/claim/sign-requests&#x60; and &#x60;/claim&#x60; — it is bound into the sign ticket.
+     * Set &#x60;simulate&#x3D;true&#x60; to also receive &#x60;preview&#x60;. **Two-step claims**:
+     * some claims require the claim address to sign a server-issued message before the unsigned
+     * transaction can be built. Currently this applies to Lista DAO emission rewards
+     * (&#x60;claimType&#x3D;REWARD_PROTOCOL&#x60;, &#x60;defiProtocolId&#x3D;helio&#x60;,
+     * &#x60;binanceChainId&#x3D;56&#x60;). Call &#x60;POST
+     * /api/v1/defi/transaction/claim/sign-requests&#x60; with the same claim fields; if it returns
+     * a non-empty &#x60;signRequests&#x60; array, sign each &#x60;payload&#x60; and pass the
+     * results in &#x60;signatures&#x60; in the same order. An empty array means no signature is
+     * needed. Tickets expire about 10 minutes after issue; see the Integration Flow for a signing
+     * example.
      *
      * @param buildDeFiClaimTransactionRequest (required)
      * @param recvWindow Allowed time deviation in milliseconds (default: 5000, max: 60000).
@@ -1125,6 +1138,54 @@ public class Web3WalletRestApi {
             throws ApiException {
         return defiTransactionApi.calculateLpAddPairedAmounts(
                 calculateLpAddPairedAmountsRequest, recvWindow, nonce);
+    }
+
+    /**
+     * Get Claim Sign Requests Some claims require the wallet address to sign a message before
+     * &#x60;/claim&#x60; can build the transaction. This endpoint returns the message(s) to sign.
+     * Call it **before** &#x60;/claim&#x60; with the same claim fields, then use the returned
+     * &#x60;signRequests&#x60;: - Empty array: no signature is needed — call &#x60;/claim&#x60;
+     * directly. - Non-empty: sign each &#x60;payload&#x60;, then pass the results to
+     * &#x60;/claim&#x60; in &#x60;signatures&#x60;, in the same order and count.
+     * &#x60;signType&#x60; selects the signature scheme: &#x60;EIP191&#x60; →
+     * &#x60;personal_sign&#x60;; &#x60;EIP712&#x60; → &#x60;eth_signTypedData_v4&#x60; over the
+     * full typed-data JSON string. The signature must come from the claim &#x60;address&#x60;.
+     * Currently only &#x60;EIP191&#x60; requests are issued; &#x60;EIP712&#x60; is reserved for
+     * future protocols but already supported. Currently this applies to Lista DAO emission rewards
+     * on BNB Smart Chain (&#x60;claimType&#x3D;REWARD_PROTOCOL&#x60;,
+     * &#x60;defiProtocolId&#x3D;helio&#x60;, &#x60;binanceChainId&#x3D;56&#x60;). All other claims
+     * return an empty array. Do not modify &#x60;payload&#x60; or &#x60;ticket&#x60;. A ticket
+     * expires about 10 minutes after issue (server-configurable); if it expires before you call
+     * &#x60;/claim&#x60;, call this endpoint again for a fresh sign request. A malformed signature,
+     * or one not produced by the claim &#x60;address&#x60;, returns &#x60;40453&#x60;; missing /
+     * expired signatures, or ones that do not match the sign request, return &#x60;40489&#x60;. See
+     * the Integration Flow for a signing example. This endpoint only returns messages to sign — it
+     * builds no transaction.
+     *
+     * @param getClaimSignRequestsRequest (required)
+     * @param recvWindow Allowed time deviation in milliseconds (default: 5000, max: 60000).
+     *     (optional)
+     * @param nonce Unique request identifier for anti-replay; falls back to X-OC-SIGN if omitted.
+     *     (optional)
+     * @return ApiResponse&lt;GetClaimSignRequestsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the
+     *     response body
+     * @http.response.details
+     *     <table border="1">
+     * <caption>Response Details</caption>
+     * <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+     * <tr><td> 200 </td><td> Ordered sign requests returned successfully. </td><td>  -  </td></tr>
+     * </table>
+     *
+     * @see <a
+     *     href="https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#get-claim-sign-requests">Get
+     *     Claim Sign Requests Documentation</a>
+     */
+    public ApiResponse<GetClaimSignRequestsResponse> getClaimSignRequests(
+            GetClaimSignRequestsRequest getClaimSignRequestsRequest, Long recvWindow, String nonce)
+            throws ApiException {
+        return defiTransactionApi.getClaimSignRequests(
+                getClaimSignRequestsRequest, recvWindow, nonce);
     }
 
     public ApiResponse<GetCandlesResponse> getCandles(GeneralDataApi.GetCandlesRequest request) {

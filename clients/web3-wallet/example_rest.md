@@ -30,29 +30,31 @@
 
 ## DefiData
 
-[POST /api/v1/defi/data/position/list](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#get-de-fi-positions) - getDeFiPositions - []()
+[POST /api/v1/defi/data/position/list](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#get-de-fi-positions) - getDeFiPositions - [GetDeFiPositionsExample.java:43](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defidata/GetDeFiPositionsExample.java#L43)
 
-[POST /api/v1/defi/data/investment/detail](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#get-investment-detail) - getInvestmentDetail - []()
+[POST /api/v1/defi/data/investment/detail](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#get-investment-detail) - getInvestmentDetail - [GetInvestmentDetailExample.java:37](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defidata/GetInvestmentDetailExample.java#L37)
 
-[POST /api/v1/defi/data/protocol/detail](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#get-protocol-detail) - getProtocolDetail - []()
+[POST /api/v1/defi/data/protocol/detail](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#get-protocol-detail) - getProtocolDetail - [GetProtocolDetailExample.java:37](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defidata/GetProtocolDetailExample.java#L37)
 
-[POST /api/v1/defi/data/investment/list](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#list-de-fi-investments) - listDeFiInvestments - []()
+[POST /api/v1/defi/data/investment/list](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#list-de-fi-investments) - listDeFiInvestments - [ListDeFiInvestmentsExample.java:37](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defidata/ListDeFiInvestmentsExample.java#L37)
 
-[POST /api/v1/defi/data/protocol/list](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#list-de-fi-protocols) - listDeFiProtocols - []()
+[POST /api/v1/defi/data/protocol/list](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-data#list-de-fi-protocols) - listDeFiProtocols - [ListDeFiProtocolsExample.java:38](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defidata/ListDeFiProtocolsExample.java#L38)
 
 ## DefiTransaction
 
-[POST /api/v1/defi/transaction/claim](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-de-fi-claim-transaction) - buildDeFiClaimTransaction - []()
+[POST /api/v1/defi/transaction/claim](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-de-fi-claim-transaction) - buildDeFiClaimTransaction - [BuildDeFiClaimTransactionExample.java:58](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defitransaction/BuildDeFiClaimTransactionExample.java#L58)
 
-[POST /api/v1/defi/transaction/deposit](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-de-fi-deposit-transaction) - buildDeFiDepositTransaction - []()
+[POST /api/v1/defi/transaction/deposit](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-de-fi-deposit-transaction) - buildDeFiDepositTransaction - [BuildDeFiDepositTransactionExample.java:41](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defitransaction/BuildDeFiDepositTransactionExample.java#L41)
 
-[POST /api/v1/defi/transaction/redeem](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-de-fi-redeem-transaction) - buildDeFiRedeemTransaction - []()
+[POST /api/v1/defi/transaction/redeem](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-de-fi-redeem-transaction) - buildDeFiRedeemTransaction - [BuildDeFiRedeemTransactionExample.java:57](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defitransaction/BuildDeFiRedeemTransactionExample.java#L57)
 
-[POST /api/v1/defi/transaction/lp-add](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-lp-add-transaction) - buildLpAddTransaction - []()
+[POST /api/v1/defi/transaction/lp-add](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-lp-add-transaction) - buildLpAddTransaction - [BuildLpAddTransactionExample.java:53](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defitransaction/BuildLpAddTransactionExample.java#L53)
 
-[POST /api/v1/defi/transaction/lp-remove](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-lp-remove-transaction) - buildLpRemoveTransaction - []()
+[POST /api/v1/defi/transaction/lp-remove](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#build-lp-remove-transaction) - buildLpRemoveTransaction - [BuildLpRemoveTransactionExample.java:41](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defitransaction/BuildLpRemoveTransactionExample.java#L41)
 
-[POST /api/v1/defi/transaction/lp-add/calculate](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#calculate-lp-add-paired-amounts) - calculateLpAddPairedAmounts - []()
+[POST /api/v1/defi/transaction/lp-add/calculate](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#calculate-lp-add-paired-amounts) - calculateLpAddPairedAmounts - [CalculateLpAddPairedAmountsExample.java:45](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defitransaction/CalculateLpAddPairedAmountsExample.java#L45)
+
+[POST /api/v1/defi/transaction/claim/sign-requests](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/defi-transaction#get-claim-sign-requests) - getClaimSignRequests - [GetClaimSignRequestsExample.java:55](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/defitransaction/GetClaimSignRequestsExample.java#L55)
 
 ## GeneralData
 
@@ -134,15 +136,15 @@
 
 ## Wallet
 
-[GET /api/v1/dex/balance/all-token-balances-by-address](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-all-token-balances-by-address) - getAllTokenBalancesByAddress - []()
+[GET /api/v1/dex/balance/all-token-balances-by-address](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-all-token-balances-by-address) - getAllTokenBalancesByAddress - [GetAllTokenBalancesByAddressExample.java:38](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/wallet/GetAllTokenBalancesByAddressExample.java#L38)
 
-[POST /api/v1/dex/balance/token-balances-by-address](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-token-balances-by-address) - getTokenBalancesByAddress - []()
+[POST /api/v1/dex/balance/token-balances-by-address](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-token-balances-by-address) - getTokenBalancesByAddress - [GetTokenBalancesByAddressExample.java:43](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/wallet/GetTokenBalancesByAddressExample.java#L43)
 
-[GET /api/v1/dex/post-transaction/transaction-detail-by-txhash](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-transaction-detail-by-hash) - getTransactionDetailByHash - []()
+[GET /api/v1/dex/post-transaction/transaction-detail-by-txhash](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-transaction-detail-by-hash) - getTransactionDetailByHash - [GetTransactionDetailByHashExample.java:38](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/wallet/GetTransactionDetailByHashExample.java#L38)
 
-[GET /api/v1/dex/post-transaction/transactions-by-address](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-transactions-by-address) - getTransactionsByAddress - []()
+[GET /api/v1/dex/post-transaction/transactions-by-address](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-transactions-by-address) - getTransactionsByAddress - [GetTransactionsByAddressExample.java:38](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/wallet/GetTransactionsByAddressExample.java#L38)
 
-[GET /api/v1/dex/balance/supported/chain](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-wallet-supported-chains) - getWalletSupportedChains - []()
+[GET /api/v1/dex/balance/supported/chain](https://web3.binance.com/en/dev-docs/catalog/web3-wallet/api/rest-api/wallet-api#get-wallet-supported-chains) - getWalletSupportedChains - [GetWalletSupportedChainsExample.java:38](/examples/web3-wallet/src/main/java/com/binance/connector/client/web3_wallet/rest/wallet/GetWalletSupportedChainsExample.java#L38)
 
 ## WebSocket
 

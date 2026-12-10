@@ -36,9 +36,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** GetDeFiPositionsRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetDeFiPositionsRequest {
     public static final String SERIALIZED_NAME_ADDRESSES = "addresses";
 
@@ -51,12 +49,6 @@ public class GetDeFiPositionsRequest {
     @SerializedName(SERIALIZED_NAME_BINANCE_CHAIN_IDS)
     @jakarta.annotation.Nullable
     private List<String> binanceChainIds;
-
-    public static final String SERIALIZED_NAME_FORCE_REFRESH = "forceRefresh";
-
-    @SerializedName(SERIALIZED_NAME_FORCE_REFRESH)
-    @jakarta.annotation.Nullable
-    private Boolean forceRefresh;
 
     public GetDeFiPositionsRequest() {}
 
@@ -121,27 +113,6 @@ public class GetDeFiPositionsRequest {
         this.binanceChainIds = binanceChainIds;
     }
 
-    public GetDeFiPositionsRequest forceRefresh(@jakarta.annotation.Nullable Boolean forceRefresh) {
-        this.forceRefresh = forceRefresh;
-        return this;
-    }
-
-    /**
-     * Force a cache bypass and re-read the latest on-chain state. Defaults to &#x60;false&#x60;
-     * (serves cached data). Set to &#x60;true&#x60; right after a redeem / claim to see the updated
-     * position immediately — the cache otherwise lags by a short window.
-     *
-     * @return forceRefresh
-     */
-    @jakarta.annotation.Nullable
-    public Boolean getForceRefresh() {
-        return forceRefresh;
-    }
-
-    public void setForceRefresh(@jakarta.annotation.Nullable Boolean forceRefresh) {
-        this.forceRefresh = forceRefresh;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -152,13 +123,12 @@ public class GetDeFiPositionsRequest {
         }
         GetDeFiPositionsRequest getDeFiPositionsRequest = (GetDeFiPositionsRequest) o;
         return Objects.equals(this.addresses, getDeFiPositionsRequest.addresses)
-                && Objects.equals(this.binanceChainIds, getDeFiPositionsRequest.binanceChainIds)
-                && Objects.equals(this.forceRefresh, getDeFiPositionsRequest.forceRefresh);
+                && Objects.equals(this.binanceChainIds, getDeFiPositionsRequest.binanceChainIds);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(addresses, binanceChainIds, forceRefresh);
+        return Objects.hash(addresses, binanceChainIds);
     }
 
     @Override
@@ -167,7 +137,6 @@ public class GetDeFiPositionsRequest {
         sb.append("class GetDeFiPositionsRequest {\n");
         sb.append("		addresses: ").append(toIndentedString(addresses)).append("\n");
         sb.append("		binanceChainIds: ").append(toIndentedString(binanceChainIds)).append("\n");
-        sb.append("		forceRefresh: ").append(toIndentedString(forceRefresh)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -189,10 +158,6 @@ public class GetDeFiPositionsRequest {
                         ((Collection) binanceChainIdsValue)
                                 .stream().map(Object::toString).collect(Collectors.joining(","));
         sb.append("binanceChainIds=").append(urlEncode(binanceChainIdsValueAsString)).append("");
-        Object forceRefreshValue = getForceRefresh();
-        String forceRefreshValueAsString = "";
-        forceRefreshValueAsString = forceRefreshValue.toString();
-        sb.append("forceRefresh=").append(urlEncode(forceRefreshValueAsString)).append("");
         return sb.toString();
     }
 
@@ -223,7 +188,6 @@ public class GetDeFiPositionsRequest {
         openapiFields = new HashSet<String>();
         openapiFields.add("addresses");
         openapiFields.add("binanceChainIds");
-        openapiFields.add("forceRefresh");
 
         // a set of required properties/fields (JSON key names)
         openapiRequiredFields = new HashSet<String>();

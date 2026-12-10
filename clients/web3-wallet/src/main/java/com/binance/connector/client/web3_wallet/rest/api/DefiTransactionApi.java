@@ -31,6 +31,8 @@ import com.binance.connector.client.web3_wallet.rest.model.BuildLpRemoveTransact
 import com.binance.connector.client.web3_wallet.rest.model.BuildLpRemoveTransactionResponse;
 import com.binance.connector.client.web3_wallet.rest.model.CalculateLpAddPairedAmountsRequest;
 import com.binance.connector.client.web3_wallet.rest.model.CalculateLpAddPairedAmountsResponse;
+import com.binance.connector.client.web3_wallet.rest.model.GetClaimSignRequestsRequest;
+import com.binance.connector.client.web3_wallet.rest.model.GetClaimSignRequestsResponse;
 import com.google.gson.reflect.TypeToken;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Valid;
@@ -54,7 +56,7 @@ public class DefiTransactionApi {
 
     private static final String USER_AGENT =
             String.format(
-                    "binance-web3-wallet/5.0.0 (Java/%s; %s; %s)",
+                    "binance-web3-wallet/6.0.0 (Java/%s; %s; %s)",
                     SystemUtil.getJavaVersion(), SystemUtil.getOs(), SystemUtil.getArch());
     private static final boolean HAS_TIME_UNIT = false;
 
@@ -837,6 +839,126 @@ public class DefiTransactionApi {
                         calculateLpAddPairedAmountsRequest, recvWindow, nonce);
         java.lang.reflect.Type localVarReturnType =
                 new TypeToken<CalculateLpAddPairedAmountsResponse>() {}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getClaimSignRequestsCall(
+            GetClaimSignRequestsRequest getClaimSignRequestsRequest, Long recvWindow, String nonce)
+            throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {};
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null) {
+            basePath = localCustomBaseUrl;
+        } else if (localBasePaths.length > 0) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/defi/transaction/claim/sign-requests";
+
+        List<Object> bodyParams = new ArrayList();
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        bodyParams.add(getClaimSignRequestsRequest);
+        final String[] localVarAccepts = {"application/json"};
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {"application/json"};
+        final String localVarContentType =
+                localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (recvWindow != null) {
+            localVarHeaderParams.put(
+                    "X-OC-RECV-WINDOW", localVarApiClient.parameterToString(recvWindow));
+        }
+
+        if (nonce != null) {
+            localVarHeaderParams.put("X-OC-NONCE", localVarApiClient.parameterToString(nonce));
+        }
+
+        Set<String> localVarAuthNames = new HashSet<>();
+        localVarAuthNames.add("binanceWeb3Signature");
+        if (HAS_TIME_UNIT) {
+            localVarAuthNames.add("timeUnit");
+        }
+        return localVarApiClient.buildCall(
+                basePath,
+                localVarPath,
+                "POST",
+                localVarQueryParams,
+                localVarCollectionQueryParams,
+                bodyParams.isEmpty() ? null : bodyParams.get(0),
+                localVarHeaderParams,
+                localVarCookieParams,
+                localVarFormParams,
+                localVarAuthNames);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getClaimSignRequestsValidateBeforeCall(
+            GetClaimSignRequestsRequest getClaimSignRequestsRequest, Long recvWindow, String nonce)
+            throws ApiException {
+        try {
+            Validator validator =
+                    Validation.byDefaultProvider()
+                            .configure()
+                            .messageInterpolator(new ParameterMessageInterpolator())
+                            .buildValidatorFactory()
+                            .getValidator();
+            ExecutableValidator executableValidator = validator.forExecutables();
+
+            Object[] parameterValues = {getClaimSignRequestsRequest, recvWindow, nonce};
+            Method method =
+                    this.getClass()
+                            .getMethod(
+                                    "getClaimSignRequests",
+                                    GetClaimSignRequestsRequest.class,
+                                    Long.class,
+                                    String.class);
+            Set<ConstraintViolation<DefiTransactionApi>> violations =
+                    executableValidator.validateParameters(this, method, parameterValues);
+
+            if (violations.size() == 0) {
+                return getClaimSignRequestsCall(getClaimSignRequestsRequest, recvWindow, nonce);
+            } else {
+                throw new ConstraintViolationException((Set) violations);
+            }
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        } catch (SecurityException e) {
+            e.printStackTrace();
+            throw new ApiException(e.getMessage());
+        }
+    }
+
+    public ApiResponse<GetClaimSignRequestsResponse> getClaimSignRequests(
+            @Valid @NotNull GetClaimSignRequestsRequest getClaimSignRequestsRequest,
+            Long recvWindow,
+            String nonce)
+            throws ApiException {
+        okhttp3.Call localVarCall =
+                getClaimSignRequestsValidateBeforeCall(
+                        getClaimSignRequestsRequest, recvWindow, nonce);
+        java.lang.reflect.Type localVarReturnType =
+                new TypeToken<GetClaimSignRequestsResponse>() {}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 }

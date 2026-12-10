@@ -43,9 +43,7 @@ import org.hibernate.validator.constraints.*;
  * &#x60;farming_reward&#x60; (MasterChef farming incentives). A key is absent when the position has
  * no tokens in that role.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class PositionRespTokenList {
     public static final String SERIALIZED_NAME_SUPPLY = "supply";
 

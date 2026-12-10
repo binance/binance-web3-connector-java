@@ -44,9 +44,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * Position-level metadata. Present for concentrated-liquidity / locked / farming positions; null
  * otherwise. Fields are null when not applicable to the position type.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public
 class GetDeFiPositionsResponseDataAddressListInnerProtocolListInnerPoolListInnerPositionCollectionListInnerPositionListInnerPositionDetail {
     public static final String SERIALIZED_NAME_POSITION_INDEX = "positionIndex";
