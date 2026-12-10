@@ -34,9 +34,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Protocol team member. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DefiProtocolTeamMemberDto {
     public static final String SERIALIZED_NAME_NAME = "name";
 

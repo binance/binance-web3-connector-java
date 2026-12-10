@@ -40,9 +40,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Transaction details. Null when the transaction is not found in any source table. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetTransactionStatusResponseData {
     public static final String SERIALIZED_NAME_BINANCE_CHAIN_ID = "binanceChainId";
 

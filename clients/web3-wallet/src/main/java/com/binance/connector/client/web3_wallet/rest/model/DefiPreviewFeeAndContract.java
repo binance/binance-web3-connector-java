@@ -36,9 +36,7 @@ import org.hibernate.validator.constraints.*;
  * Estimated network fee and the contract the action interacts with. Contains
  * &#x60;estimatedNetworkFee&#x60; and &#x60;interactWith&#x60;.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DefiPreviewFeeAndContract {
     public static final String SERIALIZED_NAME_ESTIMATED_NETWORK_FEE = "estimatedNetworkFee";
 

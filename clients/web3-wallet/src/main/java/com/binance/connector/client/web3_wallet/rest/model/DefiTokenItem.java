@@ -37,9 +37,7 @@ import org.hibernate.validator.constraints.*;
  * decimals. For the native asset use the sentinel
  * &#x60;0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee&#x60; (40 &#x60;e&#x60;s).
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DefiTokenItem {
     public static final String SERIALIZED_NAME_TOKEN_ADDRESS = "tokenAddress";
 

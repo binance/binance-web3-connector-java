@@ -36,9 +36,7 @@ import org.hibernate.validator.constraints.*;
  * from the single input token. This endpoint is pure computation — it does not touch the chain and
  * does not deduct any fee.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class LpAddCalculateResponse {
     public static final String SERIALIZED_NAME_INPUT_TOKEN_AMOUNT = "inputTokenAmount";
 

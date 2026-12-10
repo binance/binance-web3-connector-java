@@ -38,9 +38,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * protocols (e.g. Aave / Venus); &#x60;null&#x60; for non-lending protocols or when health factor
  * is unavailable.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DefiPreviewHealthFactor {
     public static final String SERIALIZED_NAME_BEFORE = "before";
 

@@ -11,5 +11,7 @@
 
 * `TIME_FRAME_3` (value: `"3"`)
 
+* `TIME_FRAME_4` (value: `"4"`)
+
 
 

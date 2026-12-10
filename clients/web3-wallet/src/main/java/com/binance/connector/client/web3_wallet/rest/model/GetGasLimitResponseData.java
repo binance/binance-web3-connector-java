@@ -37,9 +37,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * Estimated gas limit. On Tron, the response additionally carries energy/bandwidth fields;
  * non-applicable fields are returned as &#x60;null&#x60;.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetGasLimitResponseData {
     public static final String SERIALIZED_NAME_GAS_LIMIT = "gasLimit";
 

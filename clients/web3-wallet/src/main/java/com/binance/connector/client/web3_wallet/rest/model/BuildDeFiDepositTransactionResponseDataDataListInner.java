@@ -53,9 +53,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * The nullable markers below are retained so the schema also describes legacy-only chains.
  * maxPriorityFeePerGas and maxFeePerGas are null on Solana.
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BuildDeFiDepositTransactionResponseDataDataListInner {
     public static final String SERIALIZED_NAME_CALL_DATA_TYPE = "callDataType";
 

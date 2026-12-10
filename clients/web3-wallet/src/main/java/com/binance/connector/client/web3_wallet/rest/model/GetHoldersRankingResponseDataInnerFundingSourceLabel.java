@@ -32,9 +32,7 @@ import java.util.Objects;
 import org.hibernate.validator.constraints.*;
 
 /** Funding source label (e.g. exchange tag). Null when unknown. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetHoldersRankingResponseDataInnerFundingSourceLabel {
     public static final String SERIALIZED_NAME_TAG_NAME = "tagName";
 

@@ -34,9 +34,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** VerifyB402PaymentV2ResponseData */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class VerifyB402PaymentV2ResponseData {
     public static final String SERIALIZED_NAME_IS_VALID = "isValid";
 

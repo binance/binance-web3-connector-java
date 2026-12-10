@@ -14,6 +14,7 @@ package com.binance.connector.client.web3_wallet.rest.model;
 
 import com.binance.connector.client.web3_wallet.rest.JSON;
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.TypeAdapter;
@@ -23,6 +24,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -39,9 +41,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** BuildDeFiClaimTransactionRequest */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BuildDeFiClaimTransactionRequest {
     public static final String SERIALIZED_NAME_ADDRESS = "address";
 
@@ -57,34 +57,47 @@ public class BuildDeFiClaimTransactionRequest {
 
     /**
      * Claim routing type. Determines which companion fields are required: -
-     * &#x60;REWARD_PROTOCOL&#x60;: protocol-level rewards (e.g. Aave incentive, Radiant) — requires
-     * &#x60;defiProtocolId&#x60; + &#x60;binanceChainId&#x60; - &#x60;REWARD_INVESTMENT&#x60;:
-     * per-investment rewards — requires &#x60;investmentId&#x60; - &#x60;LP_FEE&#x60;: Uniswap
-     * V3/V4 LP fees — requires &#x60;investmentId&#x60; + &#x60;nftId&#x60; -
-     * &#x60;REDEMPTION&#x60;: redeem principal. Requires &#x60;investmentId&#x60; +
+     * &#x60;REWARD_PROTOCOL&#x60;: protocol-level rewards — requires &#x60;defiProtocolId&#x60; +
+     * &#x60;binanceChainId&#x60;. Some protocol-level claims require the claim address to sign a
+     * message first: call &#x60;POST /api/v1/defi/transaction/claim/sign-requests&#x60;, then pass
+     * the returned &#x60;signatures&#x60; to &#x60;/claim&#x60;. Currently this applies to Lista
+     * DAO emission rewards (&#x60;defiProtocolId&#x3D;helio&#x60;,
+     * &#x60;binanceChainId&#x3D;56&#x60;). - &#x60;REWARD_INVESTMENT&#x60;: per-investment rewards
+     * — requires &#x60;investmentId&#x60;; for PancakeSwap V3 farming (&#x60;pancakeswap3&#x60;)
+     * also requires &#x60;nftId&#x60; (the staked LP NFT token ID). - &#x60;LP_FEE&#x60;:
+     * concentrated-liquidity LP fees — requires &#x60;investmentId&#x60; + &#x60;nftId&#x60;. -
+     * &#x60;REDEMPTION&#x60;: redeem principal — requires &#x60;investmentId&#x60;. Also requires
      * &#x60;redemptionId&#x60; for EVM protocols (Lista, Aster, Solv) and for Solana protocols
      * whose redeem mints a withdrawal ticket (&#x60;renzo&#x60;, &#x60;marinadefinance&#x60;
      * liquid, &#x60;jito&#x60;, &#x60;solayer&#x60;, &#x60;fragmetric&#x60;, &#x60;jupiter&#x60;
-     * Stake JUP) — the &#x60;redemptionId&#x60; comes from the position list and is populated once
-     * the cooldown ends (&#x60;unlockTimeReached &#x3D; true&#x60;). For Solana native staking
-     * (&#x60;sol_staking&#x60;) and Jupiter jupSOL (whose claim handle surfaces under
-     * &#x60;sol_staking&#x60;), substitute &#x60;stakeAccounts&#x60; for &#x60;redemptionId&#x60;
-     * (no redemption record). **Protocol constraints** — not every &#x60;claimType&#x60; is valid
-     * for every protocol; an invalid combination is rejected (&#x60;40453&#x60; or
-     * &#x60;40454&#x60;): - &#x60;REWARD_PROTOCOL&#x60; is **not** supported for LP
-     * (liquidity-pool) protocols in this release. - &#x60;REWARD_INVESTMENT&#x60; is not supported
-     * for PancakeSwap V3 farming positions; use &#x60;LP_FEE&#x60; to claim farming incentives
-     * there. - &#x60;LP_FEE&#x60; applies only to concentrated-liquidity (V3/V4) LP positions,
-     * including Solana CLMM (&#x60;raydium3&#x60;, &#x60;orca3&#x60;). - &#x60;REDEMPTION&#x60;
-     * applies only to protocols with a redemption / lock-up flow: EVM Lista / Aster / Solv, and on
-     * Solana &#x60;sol_staking&#x60;, &#x60;renzo&#x60;, &#x60;marinadefinance&#x60;,
-     * &#x60;jito&#x60;, &#x60;solayer&#x60;, &#x60;fragmetric&#x60;, and &#x60;jupiter&#x60; stake
-     * surfaces. - Some Solana protocols auto-compound rewards into the position value (e.g.
-     * &#x60;sol_staking&#x60;, &#x60;marinadefinance&#x60;, &#x60;jito&#x60;); their
-     * &#x60;claimReward&#x60; (&#x60;REWARD_PROTOCOL&#x60; / &#x60;REWARD_INVESTMENT&#x60;) is not
-     * supported and is rejected with &#x60;40481&#x60;. For a given position, prefer the
-     * &#x60;claimTypes&#x60; / &#x60;redemptionId&#x60; / &#x60;userStakeAccount&#x60; fields
-     * returned by the position list to decide the claim path — see Integration Flow.
+     * Stake JUP); the &#x60;redemptionId&#x60; comes from the position list and is populated once
+     * the cooldown ends (&#x60;unlockTimeReached &#x3D; true&#x60;). Exceptions: - Protocols whose
+     * claim needs no per-position handle (Nest Credit, Marinade native, and Jupiter Stake JUP whole
+     * escrow) accept an omitted &#x60;redemptionId&#x60;, which claims the whole position. - For
+     * Solana stake-account claims — native staking (&#x60;sol_staking&#x60;), Jupiter jupSOL (whose
+     * claim handle surfaces under &#x60;sol_staking&#x60;), and SPL stake pool protocols
+     * (&#x60;jito&#x60;, &#x60;solayer&#x60;, ...) — you may pass &#x60;stakeAccounts&#x60; instead
+     * of &#x60;redemptionId&#x60;. Pass exactly one of the two: for &#x60;sol_staking&#x60; they
+     * name the same account and &#x60;stakeAccounts&#x60; wins if both are sent (no error); for
+     * &#x60;jito&#x60; / &#x60;solayer&#x60;, sending both is a parameter error. At most one
+     * &#x60;stakeAccounts&#x60; element. **Protocol constraints** — not every &#x60;claimType&#x60;
+     * is valid for every protocol; an invalid combination is rejected (&#x60;40453&#x60; or
+     * &#x60;40454&#x60;): - &#x60;REWARD_PROTOCOL&#x60; is supported for PancakeSwap V4 Infinity
+     * farming (&#x60;pancakeswap4&#x60;) but **not** for other LP (liquidity-pool) protocols in
+     * this release. - &#x60;REWARD_INVESTMENT&#x60; is supported for PancakeSwap V3 farming
+     * (&#x60;pancakeswap3&#x60;) and requires &#x60;nftId&#x60;; other LP families have no
+     * per-investment reward and are rejected. - &#x60;LP_FEE&#x60; applies only to
+     * concentrated-liquidity (V3/V4) LP positions, including Solana CLMM (&#x60;raydium3&#x60;,
+     * &#x60;orca3&#x60;). - &#x60;REDEMPTION&#x60; applies only to protocols with a redemption /
+     * lock-up flow: EVM Lista / Aster / Solv, and on Solana &#x60;sol_staking&#x60;,
+     * &#x60;renzo&#x60;, &#x60;marinadefinance&#x60;, &#x60;jito&#x60;, &#x60;solayer&#x60;,
+     * &#x60;fragmetric&#x60;, and &#x60;jupiter&#x60; stake surfaces. - Some Solana protocols
+     * auto-compound rewards into the position value (e.g. &#x60;sol_staking&#x60;,
+     * &#x60;marinadefinance&#x60;, &#x60;jito&#x60;); their &#x60;claimReward&#x60;
+     * (&#x60;REWARD_PROTOCOL&#x60; / &#x60;REWARD_INVESTMENT&#x60;) is not supported and is
+     * rejected with &#x60;40481&#x60;. For a given position, prefer the &#x60;claimTypes&#x60; /
+     * &#x60;redemptionId&#x60; / &#x60;userStakeAccount&#x60; fields returned by the position list
+     * to decide the claim path — see Integration Flow.
      */
     @JsonAdapter(ClaimTypeEnum.Adapter.class)
     public enum ClaimTypeEnum {
@@ -182,6 +195,12 @@ public class BuildDeFiClaimTransactionRequest {
     @jakarta.annotation.Nullable
     private List<String> tokenAddressList;
 
+    public static final String SERIALIZED_NAME_SIGNATURES = "signatures";
+
+    @SerializedName(SERIALIZED_NAME_SIGNATURES)
+    @jakarta.annotation.Nullable
+    private List<@Valid BuildDeFiClaimTransactionRequestSignaturesInner> signatures;
+
     public static final String SERIALIZED_NAME_SIMULATE = "simulate";
 
     @SerializedName(SERIALIZED_NAME_SIMULATE)
@@ -242,34 +261,47 @@ public class BuildDeFiClaimTransactionRequest {
 
     /**
      * Claim routing type. Determines which companion fields are required: -
-     * &#x60;REWARD_PROTOCOL&#x60;: protocol-level rewards (e.g. Aave incentive, Radiant) — requires
-     * &#x60;defiProtocolId&#x60; + &#x60;binanceChainId&#x60; - &#x60;REWARD_INVESTMENT&#x60;:
-     * per-investment rewards — requires &#x60;investmentId&#x60; - &#x60;LP_FEE&#x60;: Uniswap
-     * V3/V4 LP fees — requires &#x60;investmentId&#x60; + &#x60;nftId&#x60; -
-     * &#x60;REDEMPTION&#x60;: redeem principal. Requires &#x60;investmentId&#x60; +
+     * &#x60;REWARD_PROTOCOL&#x60;: protocol-level rewards — requires &#x60;defiProtocolId&#x60; +
+     * &#x60;binanceChainId&#x60;. Some protocol-level claims require the claim address to sign a
+     * message first: call &#x60;POST /api/v1/defi/transaction/claim/sign-requests&#x60;, then pass
+     * the returned &#x60;signatures&#x60; to &#x60;/claim&#x60;. Currently this applies to Lista
+     * DAO emission rewards (&#x60;defiProtocolId&#x3D;helio&#x60;,
+     * &#x60;binanceChainId&#x3D;56&#x60;). - &#x60;REWARD_INVESTMENT&#x60;: per-investment rewards
+     * — requires &#x60;investmentId&#x60;; for PancakeSwap V3 farming (&#x60;pancakeswap3&#x60;)
+     * also requires &#x60;nftId&#x60; (the staked LP NFT token ID). - &#x60;LP_FEE&#x60;:
+     * concentrated-liquidity LP fees — requires &#x60;investmentId&#x60; + &#x60;nftId&#x60;. -
+     * &#x60;REDEMPTION&#x60;: redeem principal — requires &#x60;investmentId&#x60;. Also requires
      * &#x60;redemptionId&#x60; for EVM protocols (Lista, Aster, Solv) and for Solana protocols
      * whose redeem mints a withdrawal ticket (&#x60;renzo&#x60;, &#x60;marinadefinance&#x60;
      * liquid, &#x60;jito&#x60;, &#x60;solayer&#x60;, &#x60;fragmetric&#x60;, &#x60;jupiter&#x60;
-     * Stake JUP) — the &#x60;redemptionId&#x60; comes from the position list and is populated once
-     * the cooldown ends (&#x60;unlockTimeReached &#x3D; true&#x60;). For Solana native staking
-     * (&#x60;sol_staking&#x60;) and Jupiter jupSOL (whose claim handle surfaces under
-     * &#x60;sol_staking&#x60;), substitute &#x60;stakeAccounts&#x60; for &#x60;redemptionId&#x60;
-     * (no redemption record). **Protocol constraints** — not every &#x60;claimType&#x60; is valid
-     * for every protocol; an invalid combination is rejected (&#x60;40453&#x60; or
-     * &#x60;40454&#x60;): - &#x60;REWARD_PROTOCOL&#x60; is **not** supported for LP
-     * (liquidity-pool) protocols in this release. - &#x60;REWARD_INVESTMENT&#x60; is not supported
-     * for PancakeSwap V3 farming positions; use &#x60;LP_FEE&#x60; to claim farming incentives
-     * there. - &#x60;LP_FEE&#x60; applies only to concentrated-liquidity (V3/V4) LP positions,
-     * including Solana CLMM (&#x60;raydium3&#x60;, &#x60;orca3&#x60;). - &#x60;REDEMPTION&#x60;
-     * applies only to protocols with a redemption / lock-up flow: EVM Lista / Aster / Solv, and on
-     * Solana &#x60;sol_staking&#x60;, &#x60;renzo&#x60;, &#x60;marinadefinance&#x60;,
-     * &#x60;jito&#x60;, &#x60;solayer&#x60;, &#x60;fragmetric&#x60;, and &#x60;jupiter&#x60; stake
-     * surfaces. - Some Solana protocols auto-compound rewards into the position value (e.g.
-     * &#x60;sol_staking&#x60;, &#x60;marinadefinance&#x60;, &#x60;jito&#x60;); their
-     * &#x60;claimReward&#x60; (&#x60;REWARD_PROTOCOL&#x60; / &#x60;REWARD_INVESTMENT&#x60;) is not
-     * supported and is rejected with &#x60;40481&#x60;. For a given position, prefer the
-     * &#x60;claimTypes&#x60; / &#x60;redemptionId&#x60; / &#x60;userStakeAccount&#x60; fields
-     * returned by the position list to decide the claim path — see Integration Flow.
+     * Stake JUP); the &#x60;redemptionId&#x60; comes from the position list and is populated once
+     * the cooldown ends (&#x60;unlockTimeReached &#x3D; true&#x60;). Exceptions: - Protocols whose
+     * claim needs no per-position handle (Nest Credit, Marinade native, and Jupiter Stake JUP whole
+     * escrow) accept an omitted &#x60;redemptionId&#x60;, which claims the whole position. - For
+     * Solana stake-account claims — native staking (&#x60;sol_staking&#x60;), Jupiter jupSOL (whose
+     * claim handle surfaces under &#x60;sol_staking&#x60;), and SPL stake pool protocols
+     * (&#x60;jito&#x60;, &#x60;solayer&#x60;, ...) — you may pass &#x60;stakeAccounts&#x60; instead
+     * of &#x60;redemptionId&#x60;. Pass exactly one of the two: for &#x60;sol_staking&#x60; they
+     * name the same account and &#x60;stakeAccounts&#x60; wins if both are sent (no error); for
+     * &#x60;jito&#x60; / &#x60;solayer&#x60;, sending both is a parameter error. At most one
+     * &#x60;stakeAccounts&#x60; element. **Protocol constraints** — not every &#x60;claimType&#x60;
+     * is valid for every protocol; an invalid combination is rejected (&#x60;40453&#x60; or
+     * &#x60;40454&#x60;): - &#x60;REWARD_PROTOCOL&#x60; is supported for PancakeSwap V4 Infinity
+     * farming (&#x60;pancakeswap4&#x60;) but **not** for other LP (liquidity-pool) protocols in
+     * this release. - &#x60;REWARD_INVESTMENT&#x60; is supported for PancakeSwap V3 farming
+     * (&#x60;pancakeswap3&#x60;) and requires &#x60;nftId&#x60;; other LP families have no
+     * per-investment reward and are rejected. - &#x60;LP_FEE&#x60; applies only to
+     * concentrated-liquidity (V3/V4) LP positions, including Solana CLMM (&#x60;raydium3&#x60;,
+     * &#x60;orca3&#x60;). - &#x60;REDEMPTION&#x60; applies only to protocols with a redemption /
+     * lock-up flow: EVM Lista / Aster / Solv, and on Solana &#x60;sol_staking&#x60;,
+     * &#x60;renzo&#x60;, &#x60;marinadefinance&#x60;, &#x60;jito&#x60;, &#x60;solayer&#x60;,
+     * &#x60;fragmetric&#x60;, and &#x60;jupiter&#x60; stake surfaces. - Some Solana protocols
+     * auto-compound rewards into the position value (e.g. &#x60;sol_staking&#x60;,
+     * &#x60;marinadefinance&#x60;, &#x60;jito&#x60;); their &#x60;claimReward&#x60;
+     * (&#x60;REWARD_PROTOCOL&#x60; / &#x60;REWARD_INVESTMENT&#x60;) is not supported and is
+     * rejected with &#x60;40481&#x60;. For a given position, prefer the &#x60;claimTypes&#x60; /
+     * &#x60;redemptionId&#x60; / &#x60;userStakeAccount&#x60; fields returned by the position list
+     * to decide the claim path — see Integration Flow.
      *
      * @return claimType
      */
@@ -311,7 +343,7 @@ public class BuildDeFiClaimTransactionRequest {
     }
 
     /**
-     * Required for &#x60;REWARD_PROTOCOL&#x60; (e.g. &#x60;pancakeswap3&#x60;).
+     * Required for &#x60;REWARD_PROTOCOL&#x60; (e.g. &#x60;helio&#x60;).
      *
      * @return defiProtocolId
      */
@@ -330,10 +362,11 @@ public class BuildDeFiClaimTransactionRequest {
     }
 
     /**
-     * Required for &#x60;LP_FEE&#x60;. The NFT token ID as a decimal string (e.g.
-     * &#x60;\&quot;7225901\&quot;&#x60; or &#x60;\&quot;#7225901\&quot;&#x60;). The &#x60;#&#x60;
-     * prefix returned by the position list may be passed as-is — the service strips it
-     * automatically.
+     * Required for &#x60;LP_FEE&#x60;, and for &#x60;REWARD_INVESTMENT&#x60; on a V3 LP investment
+     * (PancakeSwap V3 farming — the staked LP NFT token ID). The NFT token ID as a decimal string
+     * (e.g. &#x60;\&quot;7225901\&quot;&#x60; or &#x60;\&quot;#7225901\&quot;&#x60;). The
+     * &#x60;#&#x60; prefix returned by the position list may be passed as-is — the service strips
+     * it automatically.
      *
      * @return nftId
      */
@@ -355,14 +388,18 @@ public class BuildDeFiClaimTransactionRequest {
     /**
      * Required for &#x60;REDEMPTION&#x60; on EVM and on the Solana protocols whose redeem mints a
      * withdrawal ticket / record (&#x60;renzo&#x60;, &#x60;marinadefinance&#x60; liquid,
-     * &#x60;jito&#x60;, &#x60;solayer&#x60;, &#x60;fragmetric&#x60;, &#x60;jupiter&#x60; Stake
-     * JUP). Maps to the &#x60;redemptionId&#x60; returned in the position list (the on-line
-     * position index), and is only populated once the cooldown ends (&#x60;unlockTimeReached &#x3D;
-     * true&#x60;; &#x60;null&#x60; while cooling down). For Solana native staking
-     * (&#x60;sol_staking&#x60;) and Jupiter jupSOL (&#x60;jupiter&#x60; stake surfaces) under
-     * &#x60;REDEMPTION&#x60;, pass &#x60;stakeAccounts&#x60; instead — these have no redemption
-     * record, so &#x60;redemptionId&#x60; becomes optional when &#x60;stakeAccounts&#x60; is
-     * supplied.
+     * &#x60;jito&#x60;, &#x60;solayer&#x60;, &#x60;fragmetric&#x60;), and for Jupiter Stake JUP
+     * partial unstakes. Maps to the &#x60;redemptionId&#x60; returned in the position list (the
+     * on-line position index), and is only populated once the cooldown ends
+     * (&#x60;unlockTimeReached &#x3D; true&#x60;; &#x60;null&#x60; while cooling down). Exceptions
+     * where it may be omitted: - protocols whose claim needs no per-position handle (Nest Credit,
+     * Marinade native, and Jupiter Stake JUP whole escrow) — an absent value claims the whole
+     * position; - Solana stake-account claims (&#x60;sol_staking&#x60;, Jupiter jupSOL, and SPL
+     * stake pool protocols) — pass &#x60;stakeAccounts&#x60; instead. Pass exactly one of the two:
+     * for &#x60;sol_staking&#x60; they name the same account, so &#x60;stakeAccounts&#x60; wins if
+     * both are sent (no error); for &#x60;jito&#x60; / &#x60;solayer&#x60;, sending both is a
+     * parameter error (&#x60;40453&#x60;). &#x60;stakeAccounts&#x60; is not accepted for other
+     * protocols (&#x60;40453&#x60;).
      *
      * @return redemptionId
      */
@@ -390,17 +427,19 @@ public class BuildDeFiClaimTransactionRequest {
     }
 
     /**
-     * Base58 stake account address(es) — the account(s) to withdraw after the deactivation
-     * cooldown. Required for &#x60;REDEMPTION&#x60; on Solana native staking
-     * (&#x60;sol_staking&#x60;) and Jupiter jupSOL (claimed under &#x60;sol_staking&#x60; in the
+     * Base58 stake account address(es) — the account to withdraw after the deactivation cooldown.
+     * Accepted for &#x60;REDEMPTION&#x60; on Solana stake-account claims: native staking
+     * (&#x60;sol_staking&#x60;), Jupiter jupSOL (claimed under &#x60;sol_staking&#x60; in the
      * position list; pass the &#x60;sol_staking&#x60; or the jupSOL &#x60;investmentId&#x60; + this
-     * address). Makes &#x60;redemptionId&#x60; optional for these (no redemption record). Do
-     * **not** pass &#x60;stakeAccounts&#x60; for Stake JUP (&#x60;jupiter&#x60;
-     * &#x60;stake_jup&#x60;) — it uses &#x60;redemptionId&#x60;, and passing
-     * &#x60;stakeAccounts&#x60; builds a transaction that fails on-chain. Passing
-     * &#x60;stakeAccounts&#x60; for any other protocol (EVM, LP, or other Solana protocols whose
-     * redeem produces a ticket — those use &#x60;redemptionId&#x60;) is also a parameter error.
-     * This release supports exactly one element (length at most 1).
+     * address), and SPL stake pool protocols (&#x60;jito&#x60;, &#x60;solayer&#x60;, ...). At most
+     * one element — the claim withdraws a single account. Pass exactly one of
+     * &#x60;stakeAccounts&#x60; or &#x60;redemptionId&#x60;: for &#x60;sol_staking&#x60; they name
+     * the same account, so &#x60;stakeAccounts&#x60; wins if both are sent (no error); for
+     * &#x60;jito&#x60; / &#x60;solayer&#x60;, sending both is a parameter error
+     * (&#x60;40453&#x60;). Do **not** pass &#x60;stakeAccounts&#x60; for Stake JUP
+     * (&#x60;jupiter&#x60; &#x60;stake_jup&#x60;) — omit &#x60;redemptionId&#x60; instead to claim
+     * the whole escrow. Passing it for EVM, LP, or other Solana protocols whose redeem produces a
+     * ticket is a parameter error.
      *
      * @return stakeAccounts
      */
@@ -428,7 +467,9 @@ public class BuildDeFiClaimTransactionRequest {
     }
 
     /**
-     * Optional token address filter to narrow the claim scope.
+     * Reserved for future use and ignored when building the claim. Omit it. If you do send it, send
+     * the same value to &#x60;/claim/sign-requests&#x60; and &#x60;/claim&#x60; — it is bound into
+     * the sign ticket.
      *
      * @return tokenAddressList
      */
@@ -439,6 +480,42 @@ public class BuildDeFiClaimTransactionRequest {
 
     public void setTokenAddressList(@jakarta.annotation.Nullable List<String> tokenAddressList) {
         this.tokenAddressList = tokenAddressList;
+    }
+
+    public BuildDeFiClaimTransactionRequest signatures(
+            @jakarta.annotation.Nullable
+                    List<@Valid BuildDeFiClaimTransactionRequestSignaturesInner> signatures) {
+        this.signatures = signatures;
+        return this;
+    }
+
+    public BuildDeFiClaimTransactionRequest addSignaturesItem(
+            BuildDeFiClaimTransactionRequestSignaturesInner signaturesItem) {
+        if (this.signatures == null) {
+            this.signatures = new ArrayList<>();
+        }
+        this.signatures.add(signaturesItem);
+        return this;
+    }
+
+    /**
+     * Signatures for the sign requests returned by &#x60;POST
+     * /api/v1/defi/transaction/claim/sign-requests&#x60;. Pass them in the same order and count as
+     * &#x60;signRequests&#x60;; &#x60;payload&#x60; and &#x60;ticket&#x60; must be returned
+     * unchanged. Omit or send an empty array when no signature is needed.
+     *
+     * @return signatures
+     */
+    @jakarta.annotation.Nullable
+    @Valid
+    public List<@Valid BuildDeFiClaimTransactionRequestSignaturesInner> getSignatures() {
+        return signatures;
+    }
+
+    public void setSignatures(
+            @jakarta.annotation.Nullable
+                    List<@Valid BuildDeFiClaimTransactionRequestSignaturesInner> signatures) {
+        this.signatures = signatures;
     }
 
     public BuildDeFiClaimTransactionRequest simulate(
@@ -487,6 +564,7 @@ public class BuildDeFiClaimTransactionRequest {
                         this.stakeAccounts, buildDeFiClaimTransactionRequest.stakeAccounts)
                 && Objects.equals(
                         this.tokenAddressList, buildDeFiClaimTransactionRequest.tokenAddressList)
+                && Objects.equals(this.signatures, buildDeFiClaimTransactionRequest.signatures)
                 && Objects.equals(this.simulate, buildDeFiClaimTransactionRequest.simulate);
     }
 
@@ -511,6 +589,7 @@ public class BuildDeFiClaimTransactionRequest {
                 redemptionId,
                 stakeAccounts,
                 tokenAddressList,
+                signatures,
                 simulate);
     }
 
@@ -534,6 +613,7 @@ public class BuildDeFiClaimTransactionRequest {
         sb.append("		redemptionId: ").append(toIndentedString(redemptionId)).append("\n");
         sb.append("		stakeAccounts: ").append(toIndentedString(stakeAccounts)).append("\n");
         sb.append("		tokenAddressList: ").append(toIndentedString(tokenAddressList)).append("\n");
+        sb.append("		signatures: ").append(toIndentedString(signatures)).append("\n");
         sb.append("		simulate: ").append(toIndentedString(simulate)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -584,6 +664,13 @@ public class BuildDeFiClaimTransactionRequest {
                         ((Collection) tokenAddressListValue)
                                 .stream().map(Object::toString).collect(Collectors.joining(","));
         sb.append("tokenAddressList=").append(urlEncode(tokenAddressListValueAsString)).append("");
+        Object signaturesValue = getSignatures();
+        String signaturesValueAsString = "";
+        signaturesValueAsString =
+                (String)
+                        ((Collection) signaturesValue)
+                                .stream().map(Object::toString).collect(Collectors.joining(","));
+        sb.append("signatures=").append(urlEncode(signaturesValueAsString)).append("");
         Object simulateValue = getSimulate();
         String simulateValueAsString = "";
         simulateValueAsString = simulateValue.toString();
@@ -625,6 +712,7 @@ public class BuildDeFiClaimTransactionRequest {
         openapiFields.add("redemptionId");
         openapiFields.add("stakeAccounts");
         openapiFields.add("tokenAddressList");
+        openapiFields.add("signatures");
         openapiFields.add("simulate");
 
         // a set of required properties/fields (JSON key names)
@@ -737,6 +825,26 @@ public class BuildDeFiClaimTransactionRequest {
                             "Expected the field `tokenAddressList` to be an array in the JSON"
                                     + " string but got `%s`",
                             jsonObj.get("tokenAddressList").toString()));
+        }
+        if (jsonObj.get("signatures") != null && !jsonObj.get("signatures").isJsonNull()) {
+            JsonArray jsonArraysignatures = jsonObj.getAsJsonArray("signatures");
+            if (jsonArraysignatures != null) {
+                // ensure the json data is an array
+                if (!jsonObj.get("signatures").isJsonArray()) {
+                    throw new IllegalArgumentException(
+                            String.format(
+                                    "Expected the field `signatures` to be an array in the JSON"
+                                            + " string but got `%s`",
+                                    jsonObj.get("signatures").toString()));
+                }
+
+                // validate the optional field `signatures` (array)
+                for (int i = 0; i < jsonArraysignatures.size(); i++) {
+                    BuildDeFiClaimTransactionRequestSignaturesInner.validateJsonElement(
+                            jsonArraysignatures.get(i));
+                }
+                ;
+            }
         }
     }
 

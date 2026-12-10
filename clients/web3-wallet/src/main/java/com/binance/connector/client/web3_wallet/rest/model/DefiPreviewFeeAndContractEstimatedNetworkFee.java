@@ -37,9 +37,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * Estimated gas cost for the action. Fields may be &#x60;null&#x60; when estimation is not
  * available (e.g. a failed simulation).
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class DefiPreviewFeeAndContractEstimatedNetworkFee {
     public static final String SERIALIZED_NAME_AMOUNT = "amount";
 

@@ -34,9 +34,7 @@ import org.hibernate.validator.constraints.*;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Required when &#x60;txType&#x3D;TRIGGER_SMART_CONTRACT&#x60;. */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetGasLimitRequestTronTxTriggerSmartContractParams {
     public static final String SERIALIZED_NAME_CONTRACT_ADDRESS = "contractAddress";
 

@@ -40,9 +40,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 /**
  * Underlying company information; for ETF type, returns fund company info (e.g. Invesco, iShares).
  */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetRwaUnderlyingInfoResponseDataCompanyInfo {
     public static final String SERIALIZED_NAME_CEO = "ceo";
 

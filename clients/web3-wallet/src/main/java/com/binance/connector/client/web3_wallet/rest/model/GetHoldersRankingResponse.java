@@ -38,9 +38,7 @@ import java.util.stream.Collectors;
 import org.hibernate.validator.constraints.*;
 
 /** GetHoldersRankingResponse */
-@jakarta.annotation.Generated(
-        value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.22.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class GetHoldersRankingResponse {
     public static final String SERIALIZED_NAME_CODE = "code";
 
